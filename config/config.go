@@ -12,26 +12,23 @@ import (
 	"github.com/BurntSushi/toml"
 )
 
-type Path struct {
-	path string
-}
+type Path string
 
 func NewPath(path string) Path {
-	p := Path{path: path}
-	return p
+	return Path(path)
 }
 
 func (p *Path) UnmarshalText(text []byte) error {
-	p.path = string(text)
+	*p = Path(text)
 	return nil
 }
 
 func (p Path) MarshalText() (text []byte, err error) {
-	return []byte(p.path), nil
+	return []byte(p), nil
 }
 
 func (p *Path) Abs() string {
-	path := p.path
+	path := string(*p)
 
 	if strings.HasPrefix(path, "~/") || strings.HasPrefix(path, "$HOME/") {
 		home := ""
